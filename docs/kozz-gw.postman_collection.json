@@ -1,0 +1,114 @@
+{
+	"info": {
+		"name": "Kozz Gateway",
+		"description": "Public routes exposed by API-Gateway under /kozz. Set base_url to the external API-Gateway origin, for example https://example.com. Set api_key with the content of kozz-gw/keys/api_key.txt for /api requests. The web panel is served at {{base_url}}/kozz/web and uses a panel signature generated with npm run --silent panel:sign -- kozz-gw-panel inside kozz-gw.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Web",
+			"item": [
+				{
+					"name": "Open Panel",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/kozz/web",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"kozz",
+								"web"
+							]
+						}
+					}
+				},
+				{
+					"name": "Open Panel Route",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/kozz/web/entities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"kozz",
+								"web",
+								"entities"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "REST API",
+			"item": [
+				{
+					"name": "Gateway Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api_key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/kozz/api/gateway/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"kozz",
+								"api",
+								"gateway",
+								"status"
+							]
+						}
+					}
+				},
+				{
+					"name": "Gateway Snapshot",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api_key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/kozz/api/gateway/snapshot",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"kozz",
+								"api",
+								"gateway",
+								"snapshot"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
