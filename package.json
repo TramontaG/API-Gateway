@@ -5,8 +5,10 @@
   "main": "./dist/index.js",
   "license": "MIT",
   "scripts": {
-    "dev": "rm -rf && concurrently \"ttsc --watch\" \"nodemon ./dist/index.js\" || concurrently \"ttsc --watch\" \"nodemon ./dist/index.js\"",
-    "start": "ttsc && node ./dist/index.js",
+    "clean": "rm -rf dist",
+    "build": "npm run clean && ttsc",
+    "dev": "npm run clean && concurrently \"ttsc --watch --preserveWatchOutput\" \"nodemon --watch dist ./dist/index.js\"",
+    "start": "npm run build && node ./dist/index.js",
     "test": "jest",
     "docs": "typedoc ./src/index.ts"
   },
