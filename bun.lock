@@ -1,10 +1,10 @@
 {
   "lockfileVersion": 1,
+  "configVersion": 0,
   "workspaces": {
     "": {
       "name": "Gramonta-Gateway",
       "dependencies": {
-        "@partivo/tcp-proxy": "^2.0.0",
         "@types/jest": "^29.2.3",
         "cors": "^2.8.5",
         "express": "^4.18.2",
@@ -51,8 +51,6 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.5.5", "", {}, "sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
-
-    "@partivo/tcp-proxy": ["@partivo/tcp-proxy@2.0.0", "", { "bin": { "tcp-proxy": "cli.js" } }, "sha512-2cNFFIgKi+0lMizS54wtfgZb/FyhVO63eyxu8FBsEyX1adXAW7zNoAu85Rz9eMVHtEeHECD7VGA3cw/YNj0Bkw=="],
 
     "@sinclair/typebox": ["@sinclair/typebox@0.27.8", "", {}, "sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA=="],
 
