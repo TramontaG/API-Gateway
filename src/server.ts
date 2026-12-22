@@ -20,17 +20,32 @@ export const createGateway = (
 		legacyTarget = 'http://127.0.0.1:4890',
 		connectEnabled = process.env.KOZZ_API_ENABLED === 'true',
 		connectPort = 4891,
+		panelPort = undefined as number | undefined,
 	} = {}
 ) => {
+	if (
+		panelPort !== undefined &&
+		(connectEnabled ||
+			!Number.isInteger(panelPort) ||
+			panelPort < 1 ||
+			panelPort > 65535)
+	)
+		throw new Error('Invalid panel selector');
+	const target =
+		panelPort === undefined ? legacyTarget : 'http://127.0.0.1:' + panelPort;
 	const app = express();
 	app.use('/', (req, _res, next) => {
 		// OAuth callbacks and discovery must not log query credentials.
-		const url = /^\/(wpp(?:\/|\?|$)|\.well-known\/oauth-)/.test(req.url) ? req.path : req.url;
+		const url = /^\/(wpp(?:\/|\?|$)|\.well-known\/oauth-)/.test(req.url)
+			? req.path
+			: req.url;
 		console.log(`[${new Date().toISOString()}] ${url}`);
 		next();
 	});
 	app.get(/^\/wpp$/, (_req, res) => res.redirect(308, '/wpp/'));
-	app.get(/^\/machine-ai-chatbot$/, (_req, res) => res.redirect(308, '/machine-ai-chatbot/'));
+	app.get(/^\/machine-ai-chatbot$/, (_req, res) =>
+		res.redirect(308, '/machine-ai-chatbot/')
+	);
 
 	if (connectEnabled) {
 		const connectProxy = require('../../kozz/instances/kozz-api/src/gateway.cjs');
@@ -39,16 +54,16 @@ export const createGateway = (
 	setupProxies(app, [
 		...discoveryPaths.map(source => ({
 			source,
-			target: legacyTarget,
+			target,
 			changeOrigin: false,
 			pathRewrite: source,
 		})),
-		...routes,
+		...routes.map(route => (route.source === '/wpp' ? { ...route, target } : route)),
 	]);
 
 	const server = createServer(app);
 	const automateProxy = createProxyMiddleware(automateEvents, {
-		target: legacyTarget,
+		target,
 		changeOrigin: false,
 		pathRewrite: { '^/wpp': '' },
 	});
